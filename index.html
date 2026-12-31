@@ -31,9 +31,10 @@ function render(){
  const max=Math.max(1,...Object.values(c));
  chart.innerHTML=STATUSES.map(s=>`<div class="row"><span>${s}</span><div class="bar" style="width:${c[s]/max*55}%"></div><b>${c[s]}</b></div>`).join("");
  counts.innerHTML=`<span class="chip">Total ${apps.length}</span><span class="chip">Response rate ${apps.length?Math.round((apps.length-c.Submitted-c.Ghosted)/apps.length*100):0}%</span>`;
- list.innerHTML=apps.map((a,i)=>`<div class="card" style="background:#141c26"><b>${a.co}</b> — ${a.role}<div class="small">${a.pay||""} • ${a.date}</div>
+ list.innerHTML=apps.map((a,i)=>`<div class="card" style="background:#141c26;padding:.7rem 1rem"><b>${a.co}</b> <span style="float:right">${a.pay||""}</span>
+ <details><summary class="small">Details</summary><div class="small">${a.role} • ${a.date}</div>
  <select onchange="apps[${i}].status=this.value;save()">${STATUSES.map(s=>`<option ${s===a.status?"selected":""}>${s}</option>`).join("")}</select>
- <input placeholder="Next step / info needed" value="${a.next||""}" onchange="apps[${i}].next=this.value;save()"><input type="date" value="${a.due||""}" onchange="apps[${i}].due=this.value;save()"><textarea placeholder="Employer response / notes" onchange="apps[${i}].notes=this.value;save()">${a.notes||""}</textarea></div>`).join("");
+ <input placeholder="Next step / info needed" value="${a.next||""}" onchange="apps[${i}].next=this.value;save()"><input type="date" value="${a.due||""}" onchange="apps[${i}].due=this.value;save()"><textarea placeholder="Employer response / notes" onchange="apps[${i}].notes=this.value;save()">${a.notes||""}</textarea></details></div>`).join("");
 }
 function addApp(){if(!co.value)return;apps.unshift({co:co.value,role:role.value,pay:pay.value,status:status.value,date:new Date().toISOString().slice(0,10),notes:""});co.value=role.value=pay.value="";save()}
 render();
