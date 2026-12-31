@@ -6,40 +6,9 @@ button{background:#2f7de1;color:#fff;border:0;border-radius:10px;padding:.8rem 1
 input,select,textarea{width:100%;box-sizing:border-box;padding:.8rem;margin:.3rem 0;border-radius:10px;border:1px solid #33404f;background:#121922;color:#fff;font-size:1rem}
 .bar{height:22px;background:#2f7de1;border-radius:6px;min-width:2px}.row{display:flex;align-items:center;gap:.6rem;margin:.35rem 0}.row span{width:110px}
 .chip{display:inline-block;padding:.25rem .6rem;border-radius:99px;background:#263242;margin:.15rem}
-a{color:#7db8ff}.small{color:#93a3b5;font-size:.85rem}body{font-size:20px}button,input,select,textarea{font-size:1.1rem;padding:.9rem}summary{font-size:1.15rem}.small{font-size:1rem}#app{display:none}body.locked>*:not(#lock){display:none!important}</style></head><body class="locked"><div id="lock" style="position:fixed;inset:0;background:#0f141b;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem"><h2>💼 Jobs <span class="small">v30</span></h2><button onclick="faceId()" style="width:80vw;padding:1.4rem;font-size:1.4rem;border-radius:16px">🙂 Face ID</button><div class="small" id="lockMsg"></div><a href="#" onclick="forgot2();return false" class="small">Forgot password?</a></div>
-<script>
-async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function unlock(){const h=await hash(pin.value);const saved=localStorage.getItem('jobsPinHash');
- if(!saved){if(pin.value.length<4)return lockMsg.textContent='Pick a PIN 4+ digits';localStorage.setItem('jobsPinHash',h);lock.remove();document.body.classList.remove('locked');return}
- if(h===saved)lock.remove();document.body.classList.remove('locked');else lockMsg.textContent='Wrong PIN'}
-if(!localStorage.getItem('jobsPinHash'))lockMsg.textContent='First time: choose a PIN';
-async function faceId(){try{
- if(!window.PublicKeyCredential)return lockMsg.textContent='Face ID not supported here';
- const saved=localStorage.getItem('jobsCredId');
- if(!saved){const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Jobs',id:location.hostname},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'justin',displayName:'Justin'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],timeout:60000,authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'}}});
-  localStorage.setItem('jobsCredId',btoa(String.fromCharCode(...new Uint8Array(cred.rawId))));lockMsg.textContent='Face ID enrolled — tap again to unlock';return}
- const id=Uint8Array.from(atob(saved),c=>c.charCodeAt(0));
- await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id}],userVerification:'required'}});
- lock.remove();document.body.classList.remove('locked');
-}catch(e){lockMsg.textContent='Face ID error: '+e.name+' '+e.message}}
-function forgot(){const code=Math.random().toString(36).slice(2,8).toUpperCase();
- localStorage.setItem('jobsResetCode',code);
- location.href='mailto:JustinPyle@JustinPyle.com?subject=Jobs%20app%20reset&body=Reset%20code%3A%20'+code;
- lockMsg.innerHTML='Reset link sent. Enter code: <input id="rc" style="width:110px"> <button onclick="doReset()">Reset</button>'}
-function doReset(){if(rc.value.trim().toUpperCase()===localStorage.getItem('jobsResetCode')){localStorage.removeItem('jobsPinHash');localStorage.removeItem('jobsResetCode');lockMsg.textContent='PIN cleared — reload and pick a new one'}else lockMsg.textContent='Wrong code'}
-/* tap required by iOS */
-const SECRET_HASH="8c857a9c903a31fea740891febc98e349a8aedcc97e1226dc2338e0a649bf379";
-let tapSeq=[];
-document.querySelector('#lock h2').addEventListener('click',()=>{tapSeq.push(Date.now());tapSeq=tapSeq.filter(t=>Date.now()-t<4000);
- if(tapSeq.length>=5){lockMsg.innerHTML='PIN: <input id="sp" type="password" inputmode="numeric" style="width:130px"> <button onclick="secretPin()">Enter</button>';tapSeq=[]}});
-async function secretPin(){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sp.value));
- const hex=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
- if(hex===SECRET_HASH)lock.remove();document.body.classList.remove('locked');else lockMsg.textContent='Nope'}
-function forgot2(){location.href='mailto:JustinPyle@JustinPyle.com?subject=Jobs%20reset&body='+encodeURIComponent('Reset: open Jobs, tap title 5x fast, PIN is '+atob('MTI2NzY5'))}
-/*pin*/document.body.addEventListener('x',()=>{})//('keydown',e=>{if(e.key==='Enter')unlock()});
-</script>
+a{color:#7db8ff}.small{color:#93a3b5;font-size:.85rem}body{font-size:20px}button,input,select,textarea{font-size:1.1rem;padding:.9rem}summary{font-size:1.15rem}.small{font-size:1rem}#app{display:none}body.locked>*:not(#lock){display:none!important}</style></head><body>
 
-<h1>💼 Jobs <span class="small">v30</span></h1><div class="small">Application tracker • data stays on this phone</div>
+<h1>💼 Jobs <span class="small">v31</span></h1><div class="small">Application tracker • data stays on this phone</div>
 <div class="card"><button onclick="enableNotifs()">🔔 Enable notifications & reminders</button><div class="small" id="notifState"></div></div><div class="card"><h3>📊 Pipeline</h3><div id="chart"></div><div id="counts"></div></div>
 <div class="card"><h3>➕ Add application</h3>
 <input id="co" placeholder="Company"><input id="role" placeholder="Role"><input id="pay" placeholder="Pay">
