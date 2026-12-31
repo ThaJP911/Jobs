@@ -29,6 +29,10 @@ function catOf(a){const t=(a.co+" "+a.role).toLowerCase();
  if(/construction|laborer|deck|insulation|garage|chimney|remodel|housing/.test(t))return "🏗 Construction";
  if(/stocker|custodian|janitorial|cleaner|floor|porter|maintenance|marriott|treats|hot tub/.test(t))return "🌙 Night / Facilities";
  return "📦 Other"}
+function shiftOf(a){const t=(a.co+" "+a.role).toLowerCase();
+ if(/overnight|night|custodian.*overnight/.test(t))return "🌙 Night";
+ if(/construction|laborer|deck|installer|technician|chimney|housing|treats/.test(t))return "☀️ Day";
+ return "🕐 TBD"}
 const STATUSES=["Saved","Started","Submitted","Needs info","Assessment","Responded","Interview","Offer","Rejected","Ghosted"];
 function save(){localStorage.setItem("jobsApps",JSON.stringify(apps));render()}
 function render(){
@@ -38,7 +42,7 @@ function render(){
  counts.innerHTML=`<span class="chip">Total ${apps.length}</span><span class="chip">Response rate ${apps.length?Math.round((apps.length-c.Submitted-c.Ghosted)/apps.length*100):0}%</span>`;
  const cats=[...new Set(apps.map(catOf))];
  list.innerHTML=cats.map(cat=>`<h4 style="margin:.8rem 0 .3rem">${cat} (${apps.filter(a=>catOf(a)===cat).length})</h4>`+
-  apps.map((a,i)=>({a,i})).filter(x=>catOf(x.a)===cat).map(({a,i})=>`<div class="card" style="background:#141c26;padding:.7rem 1rem"><b>${a.co}</b> <span style="float:right">${a.pay||""}</span>
+  apps.map((a,i)=>({a,i})).filter(x=>catOf(x.a)===cat).map(({a,i})=>`<div class="card" style="background:#141c26;padding:.7rem 1rem"><b>${a.co}</b> <span class="small">${shiftOf(a)}</span> <span style="float:right">${a.pay||""}</span>
  <details><summary class="small">Details</summary><div class="small">${a.role} • ${a.date}</div>
  <select onchange="apps[${i}].status=this.value;save()">${STATUSES.map(s=>`<option ${s===a.status?"selected":""}>${s}</option>`).join("")}</select>
  <input placeholder="Next step / info needed" value="${a.next||""}" onchange="apps[${i}].next=this.value;save()"><input type="date" value="${a.due||""}" onchange="apps[${i}].due=this.value;save()"><textarea placeholder="Employer response / notes" onchange="apps[${i}].notes=this.value;save()">${a.notes||""}</textarea></details></div>`).join("")).join("");
