@@ -25,6 +25,10 @@ const SEED=[["Kansas City Treats","Position at facility (Lexus called 12/30 12:5
 .map(a=>({co:a[0],role:a[1],pay:a[2],status:"Submitted",date:"2026-12-30",notes:""}));
 SEED[0].status="Responded";SEED[0].next="Call Lexus back 785-336-5470";let apps=JSON.parse(localStorage.getItem("jobsApps")||"null")||SEED;
 if(!apps.some(a=>a.co==="Kansas City Treats")){apps.unshift(SEED[0]);localStorage.setItem("jobsApps",JSON.stringify(apps))}
+function catOf(a){const t=(a.co+" "+a.role).toLowerCase();
+ if(/construction|laborer|deck|insulation|garage|chimney|remodel|housing/.test(t))return "🏗 Construction";
+ if(/stocker|custodian|janitorial|cleaner|floor|porter|maintenance|marriott|treats|hot tub/.test(t))return "🌙 Night / Facilities";
+ return "📦 Other"}
 const STATUSES=["Saved","Started","Submitted","Needs info","Assessment","Responded","Interview","Offer","Rejected","Ghosted"];
 function save(){localStorage.setItem("jobsApps",JSON.stringify(apps));render()}
 function render(){
@@ -32,10 +36,12 @@ function render(){
  const max=Math.max(1,...Object.values(c));
  chart.innerHTML=STATUSES.map(s=>`<div class="row"><span>${s}</span><div class="bar" style="width:${c[s]/max*55}%"></div><b>${c[s]}</b></div>`).join("");
  counts.innerHTML=`<span class="chip">Total ${apps.length}</span><span class="chip">Response rate ${apps.length?Math.round((apps.length-c.Submitted-c.Ghosted)/apps.length*100):0}%</span>`;
- list.innerHTML=apps.map((a,i)=>`<div class="card" style="background:#141c26;padding:.7rem 1rem"><b>${a.co}</b> <span style="float:right">${a.pay||""}</span>
+ const cats=[...new Set(apps.map(catOf))];
+ list.innerHTML=cats.map(cat=>`<h4 style="margin:.8rem 0 .3rem">${cat} (${apps.filter(a=>catOf(a)===cat).length})</h4>`+
+  apps.map((a,i)=>({a,i})).filter(x=>catOf(x.a)===cat).map(({a,i})=>`<div class="card" style="background:#141c26;padding:.7rem 1rem"><b>${a.co}</b> <span style="float:right">${a.pay||""}</span>
  <details><summary class="small">Details</summary><div class="small">${a.role} • ${a.date}</div>
  <select onchange="apps[${i}].status=this.value;save()">${STATUSES.map(s=>`<option ${s===a.status?"selected":""}>${s}</option>`).join("")}</select>
- <input placeholder="Next step / info needed" value="${a.next||""}" onchange="apps[${i}].next=this.value;save()"><input type="date" value="${a.due||""}" onchange="apps[${i}].due=this.value;save()"><textarea placeholder="Employer response / notes" onchange="apps[${i}].notes=this.value;save()">${a.notes||""}</textarea></details></div>`).join("");
+ <input placeholder="Next step / info needed" value="${a.next||""}" onchange="apps[${i}].next=this.value;save()"><input type="date" value="${a.due||""}" onchange="apps[${i}].due=this.value;save()"><textarea placeholder="Employer response / notes" onchange="apps[${i}].notes=this.value;save()">${a.notes||""}</textarea></details></div>`).join("")).join("");
 }
 function addApp(){if(!co.value)return;apps.unshift({co:co.value,role:role.value,pay:pay.value,status:status.value,date:new Date().toISOString().slice(0,10),notes:""});co.value=role.value=pay.value="";save()}
 render();
