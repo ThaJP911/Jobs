@@ -30,7 +30,7 @@ function doReset(){if(rc.value.trim().toUpperCase()===localStorage.getItem('jobs
 pin.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
 </script>
 
-<h1>💼 Jobs <span class="small">v12</span></h1><div class="small">Application tracker • data stays on this phone</div>
+<h1>💼 Jobs <span class="small">v13</span></h1><div class="small">Application tracker • data stays on this phone</div>
 <div class="card"><button onclick="enableNotifs()">🔔 Enable notifications & reminders</button><div class="small" id="notifState"></div></div><div class="card"><h3>📊 Pipeline</h3><div id="chart"></div><div id="counts"></div></div>
 <div class="card"><h3>➕ Add application</h3>
 <input id="co" placeholder="Company"><input id="role" placeholder="Role"><input id="pay" placeholder="Pay">
@@ -59,6 +59,12 @@ const GIGS=[
 ["Marksman Security","Part-time Security Officer, Toyota site","$20/hr","1111 N Airworld Dr, KC 64153"],
 ["CROSSMARK","Retail Reset Merchandiser / demo","varies","KC metro, immediate hire"],
 ["ProductReviewJobs","Paid product tester / focus groups","up to $500/study","Remote, CareerBuilder listing"],
+["Tager Appliance Repair","Appliance Repair Tech — will train, paid school","$20/hr training → $26/hr → commission","KC metro, Sun-Thu, company car"],
+["State Tractor & Equipment","Heavy Duty Mechanic apprentice — will train","$20-25/hr entry","Kansas City, KS 66102"],
+["Stake Center Locating","Utility Locate Technician — paid training","$20/hr","KC, outdoors, mark utilities"],
+["DISH/EchoStar","Field Technician — paid training","$22.50/hr","Grain Valley, install Dish/Starlink"],
+["Safelite","Auto Glass Technician Trainee","$20.25 → $24/hr","Kansas City, paid certification"],
+["UMKC","Campus Locksmith (stretch, 4yr exp)","$25-29/hr","Volker Campus, Mon-Fri 7:30-4, union"],
 ];
 function catOf(a){const t=(a.co+" "+a.role).toLowerCase();
  if(/construction|laborer|deck|insulation|garage|chimney|remodel|housing/.test(t))return "🏗 Construction";
