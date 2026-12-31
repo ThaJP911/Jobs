@@ -27,10 +27,10 @@ function forgot(){const code=Math.random().toString(36).slice(2,8).toUpperCase()
  location.href='mailto:JustinPyle@JustinPyle.com?subject=Jobs%20app%20reset&body=Reset%20code%3A%20'+code;
  lockMsg.innerHTML='Reset link sent. Enter code: <input id="rc" style="width:110px"> <button onclick="doReset()">Reset</button>'}
 function doReset(){if(rc.value.trim().toUpperCase()===localStorage.getItem('jobsResetCode')){localStorage.removeItem('jobsPinHash');localStorage.removeItem('jobsResetCode');lockMsg.textContent='PIN cleared — reload and pick a new one'}else lockMsg.textContent='Wrong code'}
-pin.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+if(localStorage.getItem('jobsCredId'))faceId();pin.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
 </script>
 
-<h1>💼 Jobs <span class="small">v13</span></h1><div class="small">Application tracker • data stays on this phone</div>
+<h1>💼 Jobs <span class="small">v14</span></h1><div class="small">Application tracker • data stays on this phone</div>
 <div class="card"><button onclick="enableNotifs()">🔔 Enable notifications & reminders</button><div class="small" id="notifState"></div></div><div class="card"><h3>📊 Pipeline</h3><div id="chart"></div><div id="counts"></div></div>
 <div class="card"><h3>➕ Add application</h3>
 <input id="co" placeholder="Company"><input id="role" placeholder="Role"><input id="pay" placeholder="Pay">
