@@ -52,6 +52,6 @@ async function unlock(){const p=pin.value;if(p.length<4)return alert("PIN 4+ dig
 async function saveVault(){const iv=crypto.getRandomValues(new Uint8Array(12));
  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},vkey,new TextEncoder().encode(JSON.stringify(creds)));
  localStorage.setItem("jobsVault",btoa(String.fromCharCode(...iv))+"."+btoa(String.fromCharCode(...new Uint8Array(ct))))}
-function renderVault(){vault.innerHTML=creds.map((c,i)=>`<div class="row"><span>${c.site}</span><div>${c.user}<br><span class="small">${c.pass}</span></div><button onclick="creds.splice(${i},1);saveVault();renderVault()">✕</button></div>`).join("")+
- `<input id="vs" placeholder="Site (Indeed…)"><input id="vu" placeholder="Username/email"><input id="vp" placeholder="Password"><button onclick="creds.push({site:vs.value,user:vu.value,pass:vp.value});saveVault();renderVault()">Save login</button>`}
+function renderVault(){vault.innerHTML=creds.map((c,i)=>`<div class="row"><span>${c.site}</span><div>${c.user}<br><span class="small">${c.pass}${c.note?" • "+c.note:""}</span></div><button onclick="creds.splice(${i},1);saveVault();renderVault()">✕</button></div>`).join("")+
+ `<input id="vs" placeholder="Site (Indeed…)"><input id="vu" placeholder="Username/email"><input id="vp" placeholder="Password (or: emailed code)"><input id="vn" placeholder="Note (e.g. sends email token)"><button onclick="creds.push({site:vs.value,user:vu.value,pass:vp.value,note:vn.value});saveVault();renderVault()">Save login</button>`}
 </script></body></html>
