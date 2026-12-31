@@ -25,8 +25,10 @@ const SEED=[["Kansas City Treats","Position at facility (Lexus called 12/30 12:5
 .map(a=>({co:a[0],role:a[1],pay:a[2],status:"Submitted",date:"2026-12-30",notes:""}));
 SEED[0].status="Responded";SEED[0].next="Call Lexus back 785-336-5470";let apps=JSON.parse(localStorage.getItem("jobsApps")||"null")||SEED;
 if(!apps.some(a=>a.co==="Kansas City Treats")){apps.unshift(SEED[0]);localStorage.setItem("jobsApps",JSON.stringify(apps))}
-const LOC={"Garney":"North Kansas City MO","JR & Co":"Kansas City MO","No Coast":"Kansas City MO","Vasmark":"Independence MO","Accent":"Lenexa KS","A+ Insulation":"Lenexa KS","Hinkle":"Greenwood MO","ReVamp":"Kansas City KS","Ace Garage":"Blue Springs MO","Aardvark":"Grandview MO","Housing Authority":"Kansas City KS 66101","Price Chopper #105":"5800 Wilson Rd Kansas City MO 64123","Price Chopper #121":"3700 W 95th St Leawood KS","Hy-Vee":"1525 E 23rd St S Independence MO","Blue Valley":"Overland Park KS","Marriott":"Kansas City Airport MO","Floor Tech":"Grandview MO","BoldHaven":"Independence MO","Hot Tub":"Overland Park KS","Maintenance Technician":"Kansas City MO 64154","Kansas City Treats":"Kansas City MO"};
+const LOC={"Garney":"1700 Swift St, North Kansas City, MO 64116","JR & Co":"1201 W 31st St, Kansas City, MO 64108","No Coast":"Kansas City MO","Vasmark":"Independence MO","Accent":"Lenexa KS","A+ Insulation":"Lenexa KS","Hinkle":"Greenwood MO","ReVamp":"Kansas City KS","Ace Garage":"Blue Springs MO","Aardvark":"Grandview MO","Housing Authority":"Kansas City KS 66101","Price Chopper #105":"5800 Wilson Rd Kansas City MO 64123","Price Chopper #121":"3700 W 95th St Leawood KS","Hy-Vee":"1525 E 23rd St S Independence MO","Blue Valley":"Overland Park KS","Marriott":"Kansas City Airport MO","Floor Tech":"Grandview MO","BoldHaven":"Independence MO","Hot Tub":"Overland Park KS","Maintenance Technician":"Kansas City MO 64154","Kansas City Treats":"16 Kansas Ave, Kansas City, KS 66105"};
 function locOf(a){for(const k in LOC)if(a.co.includes(k))return LOC[k];return ""}
+const CONTACT={"Garney":"Main line 816-741-4600","JR & Co":"Main line 816-587-6148","Kansas City Treats":"Lexus (recruiter/HR) direct 785-336-5470 — voicemail 12/30; facility main 913-627-1225"};
+function contactOf(a){for(const k in CONTACT)if(a.co.includes(k))return CONTACT[k];return ""}
 function catOf(a){const t=(a.co+" "+a.role).toLowerCase();
  if(/construction|laborer|deck|insulation|garage|chimney|remodel|housing/.test(t))return "🏗 Construction";
  if(/stocker|custodian|janitorial|cleaner|floor|porter|maintenance|marriott|treats|hot tub/.test(t))return "🌙 Night / Facilities";
@@ -45,9 +47,9 @@ function render(){
  const cats=[...new Set(apps.map(catOf))];
  list.innerHTML=cats.map(cat=>`<h4 style="margin:.8rem 0 .3rem">${cat} (${apps.filter(a=>catOf(a)===cat).length})</h4>`+
   apps.map((a,i)=>({a,i})).filter(x=>catOf(x.a)===cat).map(({a,i})=>`<div class="card" style="background:#141c26;padding:.7rem 1rem"><b>${a.co}</b> <span class="small">${shiftOf(a)}</span> <span style="float:right">${a.pay||""}</span>
- ${locOf(a)?`<div class="small">📍 <a target="_blank" href="https://www.google.com/maps/search/${encodeURIComponent(a.co+" "+locOf(a))}">${locOf(a)}</a></div>`:""}<details><summary class="small">Details</summary><div class="small">${a.role} • ${a.date}</div>
+ ${locOf(a)?`<div class="small">📍 <a target="_blank" href="https://www.google.com/maps/search/${encodeURIComponent(a.co+" "+locOf(a))}">${locOf(a)}</a></div>`:""}${contactOf(a)?`<div class="small">☎️ ${contactOf(a)}</div>`:""}<details><summary class="small">Details</summary><div class="small">${a.role} • ${a.date}</div>
  <select onchange="apps[${i}].status=this.value;save()">${STATUSES.map(s=>`<option ${s===a.status?"selected":""}>${s}</option>`).join("")}</select>
- <input placeholder="Next step / info needed" value="${a.next||""}" onchange="apps[${i}].next=this.value;save()"><input type="date" value="${a.due||""}" onchange="apps[${i}].due=this.value;save()"><textarea placeholder="Employer response / notes" onchange="apps[${i}].notes=this.value;save()">${a.notes||""}</textarea></details></div>`).join("")).join("");
+ <textarea placeholder="Notes" onchange="apps[${i}].notes=this.value;save()">${a.notes||a.next||""}</textarea></details></div>`).join("")).join("");
 }
 function addApp(){if(!co.value)return;apps.unshift({co:co.value,role:role.value,pay:pay.value,status:status.value,date:new Date().toISOString().slice(0,10),notes:""});co.value=role.value=pay.value="";save()}
 render();
