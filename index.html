@@ -8,7 +8,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:.8rem;margin:.3re
 .chip{display:inline-block;padding:.25rem .6rem;border-radius:99px;background:#263242;margin:.15rem}
 a{color:#7db8ff}.small{color:#93a3b5;font-size:.85rem}body{font-size:20px}button,input,select,textarea{font-size:1.1rem;padding:.9rem}summary{font-size:1.15rem}.small{font-size:1rem}#app{display:none}body.locked>*:not(#lock){display:none!important}</style></head><body>
 
-<h1>💼 Jobs <span class="small">.44</span></h1><div class="small">Application tracker • data stays on this phone</div>
+<h1>💼 Jobs <span class="small">.45</span></h1><div class="small">Application tracker • data stays on this phone</div>
 <div class="card"><button onclick="enableNotifs()">🔔 Enable notifications & reminders</button><div class="small" id="notifState"></div></div><div class="card"><h3>📊 Pipeline</h3><div id="chart"></div><div id="counts"></div></div>
 <div class="card"><h3>➕ Add application</h3>
 <input id="co" placeholder="Company"><input id="role" placeholder="Role"><input id="pay" placeholder="Pay">
@@ -22,7 +22,7 @@ a{color:#7db8ff}.small{color:#93a3b5;font-size:.85rem}body{font-size:20px}button
 <div class="card"><h3>🔗 Quick links</h3>
 <a href="https://www.indeed.com" target="_blank">Indeed</a> • <a href="https://www.ziprecruiter.com" target="_blank">ZipRecruiter</a> • <a href="https://www.linkedin.com/jobs" target="_blank">LinkedIn</a> • <a href="https://www.glassdoor.com" target="_blank">Glassdoor</a> • <a href="https://www.monster.com" target="_blank">Monster</a></div>
 <script>
-const SEED=[];.map(a=>({co:a[0],role:a[1],pay:a[2],status:"Submitted",date:"2026-12-30",notes:""}));
+const SEED=[];
 let apps=JSON.parse(localStorage.getItem("jobsApps")||"null")||SEED;
 {const kc=apps.find(a=>a.co==="Kansas City Treats");if(!kc)apps.unshift(else Object.assign(kc,localStorage.setItem("jobsApps",JSON.stringify(apps))}
 const LOC={"Garney":"1700 Swift St, North Kansas City, MO 64116","JR & Co":"1201 W 31st St, Kansas City, MO 64108","No Coast":"Grandview, MO 64030 (no street address found)","Vasmark":"Belton, MO 64012 (no street address found)","Accent":"9052 Parkhill St, Lenexa, KS 66215","A+ Insulation":"14324 W 96th Terrace, Lenexa, KS 66215","Hinkle":"12819 S Harris Rd, Greenwood, MO 64034","ReVamp":"753 S 66th Terrace, Kansas City, KS","Ace Garage":"1201 NW Briarcliff Pkwy Ste 100, Kansas City, MO 64116","Aardvark":"13015 6th St, Grandview, MO 64030","Housing Authority":"1124 N 9th St, Kansas City, KS 66101","Price Chopper #105":"5800 Wilson Rd Kansas City MO 64123","Price Chopper #121":"3700 W 95th St Leawood KS","Hy-Vee":"1525 E 23rd St S Independence MO","Blue Valley":"6545 W 151st St, Overland Park, KS 66223","Marriott":"775 Brasilia Ave, Kansas City, MO 64153","Floor Tech":"Grandview MO","BoldHaven":"19740 E 39th Place, Independence, MO 64057","Hot Tub":"Overland Park KS","Maintenance Technician":"Kansas City MO 64154","Kansas City Treats":"16 Kansas Ave, Kansas City, KS 66105"};
