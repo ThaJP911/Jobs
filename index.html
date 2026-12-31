@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Jobs — Application Tracker</title><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Jobs — Application Tracker</title><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json">
 <style>body{margin:0;font-family:-apple-system,sans-serif;background:#0f141b;color:#e8edf2;padding:1rem 1rem 5rem}
 h1{margin:.2rem 0}.card{background:#1a222d;border-radius:14px;padding:1rem;margin:.7rem 0}
 button{background:#2f7de1;color:#fff;border:0;border-radius:10px;padding:.8rem 1rem;font-size:1rem}
@@ -7,8 +7,8 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:.8rem;margin:.3re
 .bar{height:22px;background:#2f7de1;border-radius:6px;min-width:2px}.row{display:flex;align-items:center;gap:.6rem;margin:.35rem 0}.row span{width:110px}
 .chip{display:inline-block;padding:.25rem .6rem;border-radius:99px;background:#263242;margin:.15rem}
 a{color:#7db8ff}.small{color:#93a3b5;font-size:.85rem}</style></head><body>
-<h1>💼 Jobs <span class="small">v7</span></h1><div class="small">Application tracker • data stays on this phone</div>
-<div class="card"><h3>📊 Pipeline</h3><div id="chart"></div><div id="counts"></div></div>
+<h1>💼 Jobs <span class="small">v8</span></h1><div class="small">Application tracker • data stays on this phone</div>
+<div class="card"><button onclick="enableNotifs()">🔔 Enable notifications & reminders</button><div class="small" id="notifState"></div></div><div class="card"><h3>📊 Pipeline</h3><div id="chart"></div><div id="counts"></div></div>
 <div class="card"><h3>➕ Add application</h3>
 <input id="co" placeholder="Company"><input id="role" placeholder="Role"><input id="pay" placeholder="Pay">
 <select id="status"><option>Saved</option><option>Started</option><option selected>Submitted</option><option>Needs info</option><option>Assessment</option><option>Responded</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Ghosted</option></select>
@@ -70,4 +70,14 @@ async function saveVault(){const iv=crypto.getRandomValues(new Uint8Array(12));
  localStorage.setItem("jobsVault",btoa(String.fromCharCode(...iv))+"."+btoa(String.fromCharCode(...new Uint8Array(ct))))}
 function renderVault(){vault.innerHTML=creds.map((c,i)=>`<div class="row"><span>${c.site}</span><div>${c.user}<br><span class="small">${c.pass}${c.note?" • "+c.note:""}</span></div><button onclick="creds.splice(${i},1);saveVault();renderVault()">✕</button></div>`).join("")+
  `<input id="vs" placeholder="Site (Indeed…)"><input id="vu" placeholder="Username/email"><input id="vp" placeholder="Password (or: emailed code)"><input id="vn" placeholder="Note (e.g. sends email token)"><button onclick="creds.push({site:vs.value,user:vu.value,pass:vp.value,note:vn.value});saveVault();renderVault()">Save login</button>`}
-</script></body></html>
+</script><script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>r.update());
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!sessionStorage.getItem('jobsReloaded')){sessionStorage.setItem('jobsReloaded','1');location.reload()}})}
+async function enableNotifs(){if(!('Notification' in window))return notifState.textContent='Notifications not supported here — open from Home Screen icon (iOS 16.4+).';
+ const p=await Notification.requestPermission();notifState.textContent='Notifications: '+p;
+ if(p==='granted'){const reg=await navigator.serviceWorker.ready;
+  reg.showNotification('Jobs reminders on',{body:'Call Lexus at Kansas City Treats tomorrow 9 AM — 785-336-5470'});
+  // local reminder check each open: due dates today
+  apps.filter(a=>a.due&&a.due<=new Date().toISOString().slice(0,10)).forEach(a=>reg.showNotification('Job follow-up due',{body:a.co+' — '+(a.notes||a.status)}));}}
+</script>
+</body></html>
