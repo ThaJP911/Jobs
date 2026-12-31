@@ -30,7 +30,7 @@ function doReset(){if(rc.value.trim().toUpperCase()===localStorage.getItem('jobs
 if(localStorage.getItem('jobsCredId'))faceId();pin.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
 </script>
 
-<h1>💼 Jobs <span class="small">v17</span></h1><div class="small">Application tracker • data stays on this phone</div>
+<h1>💼 Jobs <span class="small">v18</span></h1><div class="small">Application tracker • data stays on this phone</div>
 <div class="card"><button onclick="enableNotifs()">🔔 Enable notifications & reminders</button><div class="small" id="notifState"></div></div><div class="card"><h3>📊 Pipeline</h3><div id="chart"></div><div id="counts"></div></div>
 <div class="card"><h3>➕ Add application</h3>
 <input id="co" placeholder="Company"><input id="role" placeholder="Role"><input id="pay" placeholder="Pay">
@@ -88,7 +88,7 @@ function render(){
  const cats=[...new Set(apps.map(catOf))];
  list.innerHTML=cats.map(cat=>`<h4 style="margin:.8rem 0 .3rem">${cat} (${apps.filter(a=>catOf(a)===cat).length})</h4>`+
   apps.map((a,i)=>({a,i})).filter(x=>catOf(x.a)===cat).map(({a,i})=>`<div class="card" style="background:#141c26;padding:.7rem 1rem"><b>${a.co}</b>${a.status==="Responded"||a.status==="Interview"||a.status==="Offer"?" 📞":""} <span class="small">${shiftOf(a)}</span> <span style="float:right">${a.pay||""}</span>
- ${locOf(a)?`<div class="small">📍 <a target="_blank" href="https://www.google.com/maps/search/${encodeURIComponent(a.co+" "+locOf(a))}">${locOf(a)}</a></div>`:""}${contactOf(a)?`<div class="small">☎️ ${contactOf(a)}</div>`:""}${a.responseNote?`<div class="small" style="color:#7dd87d">${a.responseNote}</div>`:""}<details><summary class="small">Details</summary><div class="small">${a.role} • ${a.date}</div>
+ ${locOf(a)?`<div class="small">📍 <span style="user-select:all">${locOf(a)}</span> <a target="_blank" style="font-size:1.3rem;text-decoration:none" href="https://www.google.com/maps/search/${encodeURIComponent(a.co+" "+locOf(a))}">🗺️</a></div>`:""}${contactOf(a)?`<div class="small">☎️ ${contactOf(a)}</div>`:""}${a.responseNote?`<div class="small" style="color:#7dd87d">${a.responseNote}</div>`:""}<details><summary style="padding:.8rem 0;font-size:1.05rem;cursor:pointer">▸ Details</summary><div class="small">${a.role} • ${a.date}</div>
  <select onchange="apps[${i}].status=this.value;save()">${STATUSES.map(s=>`<option ${s===a.status?"selected":""}>${s}</option>`).join("")}</select>
  <textarea placeholder="Notes" onchange="apps[${i}].notes=this.value;save()">${a.notes||a.next||""}</textarea></details></div>`).join("")).join("");
 }
