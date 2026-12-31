@@ -11,7 +11,7 @@ a{color:#7db8ff}.small{color:#93a3b5;font-size:.85rem}</style></head><body>
 <div class="card"><h3>📊 Pipeline</h3><div id="chart"></div><div id="counts"></div></div>
 <div class="card"><h3>➕ Add application</h3>
 <input id="co" placeholder="Company"><input id="role" placeholder="Role"><input id="pay" placeholder="Pay">
-<select id="status"><option>Applied</option><option>Responded</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Ghosted</option></select>
+<select id="status"><option>Saved</option><option>Started</option><option selected>Submitted</option><option>Needs info</option><option>Assessment</option><option>Responded</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>Ghosted</option></select>
 <button onclick="addApp()">Add</button></div>
 <div class="card"><h3>📋 Applications</h3><div id="list"></div></div>
 <div class="card"><h3>🔐 Job-site logins</h3>
@@ -22,18 +22,18 @@ a{color:#7db8ff}.small{color:#93a3b5;font-size:.85rem}</style></head><body>
 <a href="https://www.indeed.com" target="_blank">Indeed</a> • <a href="https://www.ziprecruiter.com" target="_blank">ZipRecruiter</a> • <a href="https://www.linkedin.com/jobs" target="_blank">LinkedIn</a> • <a href="https://www.glassdoor.com" target="_blank">Glassdoor</a> • <a href="https://www.monster.com" target="_blank">Monster</a></div>
 <script>
 const SEED=[["Garney Construction","Laborer, North KC","$20+"],["JR & Co","Construction Laborer","$24"],["No Coast Construction","General Laborer","$24-27"],["Aerotek","Construction Laborer KC KS","$21"],["Vasmark Construction","Laborer, Independence","$24.93-35.02"],["Accent Remodeling","Deck Builder, Lenexa","$25-35"],["A+ Insulation","Construction Laborer, Lenexa","$20+"],["Hinkle Outdoor Living","Laborer, Greenwood","$20-22"],["ReVamp Construction","Deck Installer","$91-117k proj"],["Ace Garage Door","Installer, Blue Springs","$20-30"],["Aardvark Chimney","Sweep Technician, Grandview","$50-70k"],["KC Kansas Housing Authority","General Laborer","$20"],["Price Chopper #105","Overnight Stocker","$21-24"],["Price Chopper #121","Overnight Stocker, Leawood","$21-24"],["Aerotek","Custodian Night Shift","$19"],["Hy-Vee","Overnight Stocker, Independence",""],["Blue Valley Rec","Custodian Overnight","$20.08"],["KC Airport Marriott","Maintenance Tech, night","$20-24"],["Special Services / Floor Tech","Grandview","$19-26"],["BoldHaven","Emergency Cleaner PRN","$25"],["Hot Tub Service Technician","Overland Park","$20-23"],["Maintenance Technician/Porter","KC MO","$20-22"]]
-.map(a=>({co:a[0],role:a[1],pay:a[2],status:"Applied",date:"2026-12-30",notes:""}));
+.map(a=>({co:a[0],role:a[1],pay:a[2],status:"Submitted",date:"2026-12-30",notes:""}));
 let apps=JSON.parse(localStorage.getItem("jobsApps")||"null")||SEED;
-const STATUSES=["Applied","Responded","Interview","Offer","Rejected","Ghosted"];
+const STATUSES=["Saved","Started","Submitted","Needs info","Assessment","Responded","Interview","Offer","Rejected","Ghosted"];
 function save(){localStorage.setItem("jobsApps",JSON.stringify(apps));render()}
 function render(){
  const c={};STATUSES.forEach(s=>c[s]=apps.filter(a=>a.status===s).length);
  const max=Math.max(1,...Object.values(c));
  chart.innerHTML=STATUSES.map(s=>`<div class="row"><span>${s}</span><div class="bar" style="width:${c[s]/max*55}%"></div><b>${c[s]}</b></div>`).join("");
- counts.innerHTML=`<span class="chip">Total ${apps.length}</span><span class="chip">Response rate ${apps.length?Math.round((apps.length-c.Applied-c.Ghosted)/apps.length*100):0}%</span>`;
+ counts.innerHTML=`<span class="chip">Total ${apps.length}</span><span class="chip">Response rate ${apps.length?Math.round((apps.length-c.Submitted-c.Ghosted)/apps.length*100):0}%</span>`;
  list.innerHTML=apps.map((a,i)=>`<div class="card" style="background:#141c26"><b>${a.co}</b> — ${a.role}<div class="small">${a.pay||""} • ${a.date}</div>
  <select onchange="apps[${i}].status=this.value;save()">${STATUSES.map(s=>`<option ${s===a.status?"selected":""}>${s}</option>`).join("")}</select>
- <textarea placeholder="Employer response / notes" onchange="apps[${i}].notes=this.value;save()">${a.notes||""}</textarea></div>`).join("");
+ <input placeholder="Next step / info needed" value="${a.next||""}" onchange="apps[${i}].next=this.value;save()"><input type="date" value="${a.due||""}" onchange="apps[${i}].due=this.value;save()"><textarea placeholder="Employer response / notes" onchange="apps[${i}].notes=this.value;save()">${a.notes||""}</textarea></div>`).join("");
 }
 function addApp(){if(!co.value)return;apps.unshift({co:co.value,role:role.value,pay:pay.value,status:status.value,date:new Date().toISOString().slice(0,10),notes:""});co.value=role.value=pay.value="";save()}
 render();
