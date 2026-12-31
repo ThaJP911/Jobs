@@ -30,7 +30,7 @@ function doReset(){if(rc.value.trim().toUpperCase()===localStorage.getItem('jobs
 pin.addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
 </script>
 
-<h1>💼 Jobs <span class="small">v11</span></h1><div class="small">Application tracker • data stays on this phone</div>
+<h1>💼 Jobs <span class="small">v12</span></h1><div class="small">Application tracker • data stays on this phone</div>
 <div class="card"><button onclick="enableNotifs()">🔔 Enable notifications & reminders</button><div class="small" id="notifState"></div></div><div class="card"><h3>📊 Pipeline</h3><div id="chart"></div><div id="counts"></div></div>
 <div class="card"><h3>➕ Add application</h3>
 <input id="co" placeholder="Company"><input id="role" placeholder="Role"><input id="pay" placeholder="Pay">
@@ -52,6 +52,14 @@ const LOC={"Garney":"1700 Swift St, North Kansas City, MO 64116","JR & Co":"1201
 function locOf(a){for(const k in LOC)if(a.co.includes(k))return LOC[k];return ""}
 const CONTACT={"BoldHaven":"Main line 816-670-3366","Marriott":"Hotel main 816-464-2200","Blue Valley":"Main line 913-685-6000","Housing Authority":"Main line 913-281-3300","Aardvark":"Main line 816-945-6070","Ace Garage":"Main line 816-441-4562","ReVamp":"Main line 816-897-7518","Hinkle":"Main line 816-608-8870","A+ Insulation":"Main line 913-281-2250","Accent":"Main line 913-827-7376","Vasmark":"Main line 660-473-3172","Aerotek":"KC office main 913-905-3000","No Coast":"Main line 816-200-1190","Garney":"Main line 816-741-4600","JR & Co":"Main line 816-587-6148","Kansas City Treats":"Lexus (recruiter/HR) direct 785-336-5470 — voicemail 12/30; facility main 913-627-1225"};
 function contactOf(a){for(const k in CONTACT)if(a.co.includes(k))return CONTACT[k];return ""}
+const GIGS=[
+["Adam's Specialty Products","Aquarium & Aviary Service Rep (part-time)","$25/hr","Kansas City, KS — service fish tanks/bird cages, low competition"],
+["N.SITE Market Research","Mystery shopper — college tour eval","$100/visit","Kansas City 64129, nsiteinc.com"],
+["Craigslist KC","Garage clear-out help, Agnes Ave","$25/hr cash","~3 hrs, hauling to curb (posted 12/24)"],
+["Marksman Security","Part-time Security Officer, Toyota site","$20/hr","1111 N Airworld Dr, KC 64153"],
+["CROSSMARK","Retail Reset Merchandiser / demo","varies","KC metro, immediate hire"],
+["ProductReviewJobs","Paid product tester / focus groups","up to $500/study","Remote, CareerBuilder listing"],
+];
 function catOf(a){const t=(a.co+" "+a.role).toLowerCase();
  if(/construction|laborer|deck|insulation|garage|chimney|remodel|housing/.test(t))return "🏗 Construction";
  if(/stocker|custodian|janitorial|cleaner|floor|porter|maintenance|marriott|treats|hot tub/.test(t))return "🌙 Night / Facilities";
@@ -75,7 +83,7 @@ function render(){
  <textarea placeholder="Notes" onchange="apps[${i}].notes=this.value;save()">${a.notes||a.next||""}</textarea></details></div>`).join("")).join("");
 }
 function addApp(){if(!co.value)return;apps.unshift({co:co.value,role:role.value,pay:pay.value,status:status.value,date:new Date().toISOString().slice(0,10),notes:""});co.value=role.value=pay.value="";save()}
-render();
+render();document.getElementById("gigs").innerHTML=GIGS.map(g=>`<div class="card" style="background:#141c26;padding:.7rem 1rem"><b>${g[0]}</b> <span style="float:right">${g[2]}</span><div class="small">${g[1]}<br>${g[3]}</div></div>`).join("");
 // PIN vault (AES-GCM, local only)
 let vkey=null,creds=[];
 async function derive(pin,salt){const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"]);
